@@ -1,0 +1,14 @@
+# Включаем mod_rewrite
+RewriteEngine On
+
+# Перенаправляем все запросы на index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+# Устанавливаем кодировку
+AddDefaultCharset UTF-8
+
+# Отключаем листинг директорий
+Options -Indexes
+
